@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Highlight — Minigram</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="index.html" class="logo">Minigram</a>
+      <a href="profile.html" id="backLink">← Profile</a>
+      <a href="#" title="Log out" onclick="logout(); return false;">Log out</a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="highlightContent">
+      <div class="loading">Loading…</div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      const user = requireAuth();
+      if (!user) return;
+
+      const params = new URLSearchParams(location.search);
+      const id = params.get("id");
+      const container = document.getElementById("highlightContent");
+      const backLink = document.getElementById("backLink");
+
+      if (!id) {
+        container.innerHTML = "<p class=\"empty-state\">Highlight not found.</p>";
+        return;
+      }
+
+      async function load() {
+        try {
+          const h = await api("/highlights/" + id);
+          if (h.user) backLink.href = "profile.html?id=" + h.user._id;
+          else backLink.href = "profile.html";
+          const stories = h.stories || [];
+          if (stories.length === 0) {
+            container.innerHTML = "<p class=\"empty-state\">No stories in this highlight.</p>";
+            return;
+          }
+          container.innerHTML = `
+            <h2 style="margin-bottom:16px;">${escapeHtml(h.name)}</h2>
+            <div class="profile-grid" style="gap:8px;">
+              ${stories
+                .map(
+                  (s) => `
+                <div class="profile-grid-item">
+                  <a href="${s.mediaUrl.startsWith("http") ? s.mediaUrl : "http://localhost:5000" + s.mediaUrl}" target="_blank" rel="noopener">
+                    <img src="${s.mediaUrl.startsWith("http") ? s.mediaUrl : "http://localhost:5000" + s.mediaUrl}" alt="Story" />
+                  </a>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `;
+        } catch (err) {
+          if (err.status === 404) container.innerHTML = "<p class=\"empty-state\">Highlight not found.</p>";
+          else container.innerHTML = "<p class=\"empty-state\" style=\"color:var(--error);\">Could not load highlight.</p>";
+        }
+      }
+
+      function escapeHtml(s) {
+        if (!s) return "";
+        const div = document.createElement("div");
+        div.textContent = s;
+        return div.innerHTML;
+      }
+
+      load();
+    })();
+  </script>
+</body>
+</html>

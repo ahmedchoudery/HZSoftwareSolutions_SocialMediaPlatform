@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feed — Minigram</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="index.html" class="logo">Minigram</a>
+      <nav>
+        <a href="index.html" title="Home">🏠</a>
+        <a href="search.html" title="Search">🔍</a>
+        <a href="post.html" title="Create post">➕</a>
+        <a href="messages.html" title="Messages">✉️</a>
+        <a href="profile.html" title="Profile" id="navProfile">
+          <img class="nav-avatar" id="navAvatar" src="assets/default-avatar.png" alt="Profile" />
+        </a>
+        <a href="#" title="Log out" onclick="logout(); return false;">Log out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="feed-layout">
+      <div class="feed-main">
+        <section class="stories-bar" id="storiesBar">
+          <div class="loading">Loading stories…</div>
+        </section>
+        <section id="feedPosts">
+          <div class="loading">Loading feed…</div>
+        </section>
+      </div>
+      <aside class="feed-sidebar hidden" id="sidebar">
+        <div class="profile-card" style="display:flex;align-items:center;gap:12px;padding:16px;background:var(--card);border:1px solid var(--border);border-radius:8px;">
+          <a href="profile.html" id="sidebarAvatarLink">
+            <img id="sidebarAvatar" src="assets/default-avatar.png" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;" />
+          </a>
+          <div>
+            <a href="profile.html" id="sidebarUsername" style="font-weight:600;color:var(--text);text-decoration:none;"></a>
+            <p id="sidebarFullName" style="font-size:14px;color:var(--text-secondary);margin-top:2px;"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/feed.js"></script>
+</body>
+</html>

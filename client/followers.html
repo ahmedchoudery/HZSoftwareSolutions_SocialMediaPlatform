@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Followers / Following — Minigram</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="index.html" class="logo">Minigram</a>
+      <nav>
+        <a href="index.html" title="Home">🏠</a>
+        <a href="search.html" title="Search">🔍</a>
+        <a href="messages.html" title="Messages">✉️</a>
+        <a href="profile.html" title="Profile">
+          <img class="nav-avatar" id="navAvatar" src="assets/default-avatar.png" alt="Profile" />
+        </a>
+        <a href="#" title="Log out" onclick="logout(); return false;">Log out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main followers-page">
+    <a href="profile.html" id="backToProfile" style="display:inline-block;margin-bottom:16px;color:var(--link);text-decoration:none;">← Back to profile</a>
+    <h2 id="pageTitle">Loading…</h2>
+    <div id="listContainer">
+      <div class="loading">Loading…</div>
+    </div>
+    <h3 class="section-title hidden" id="suggestedTitle">Suggested for you</h3>
+    <div id="suggestedContainer" class="hidden"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/followers.js"></script>
+</body>
+</html>

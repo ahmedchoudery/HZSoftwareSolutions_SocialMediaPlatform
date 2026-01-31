@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — Minigram</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="index.html" class="logo">Minigram</a>
+      <nav>
+        <a href="index.html" title="Home">🏠</a>
+        <a href="search.html" title="Search">🔍</a>
+        <a href="post.html" title="Create post">➕</a>
+        <a href="messages.html" title="Messages">✉️</a>
+        <a href="profile.html" title="Profile">
+          <img class="nav-avatar" id="navAvatar" src="assets/default-avatar.png" alt="Profile" />
+        </a>
+        <a href="#" title="Log out" onclick="logout(); return false;">Log out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="profileContent">
+      <div class="loading">Loading profile…</div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

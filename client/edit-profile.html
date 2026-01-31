@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit profile — Minigram</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="index.html" class="logo">Minigram</a>
+      <nav>
+        <a href="profile.html" title="Back to profile">← Profile</a>
+        <a href="#" title="Log out" onclick="logout(); return false;">Log out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="create-form" style="max-width:400px;">
+      <h3>Edit profile</h3>
+      <form id="editForm">
+        <div style="margin-bottom:16px;">
+          <label style="display:block;margin-bottom:6px;font-size:14px;">Profile photo</label>
+          <img id="avatarPreview" src="assets/default-avatar.png" alt="Avatar" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:8px;" />
+          <input type="file" name="avatar" accept="image/*" />
+        </div>
+        <input type="text" name="fullName" placeholder="Full name" id="fullName" />
+        <textarea name="bio" placeholder="Bio" id="bio" rows="3" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:4px;font-size:14px;margin-bottom:12px;resize:vertical;"></textarea>
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <input type="checkbox" name="isPrivate" id="isPrivate" />
+          <span style="font-size:14px;">Private account</span>
+        </label>
+        <button type="submit">Submit</button>
+      </form>
+      <p class="error-msg hidden" id="errorMsg"></p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/edit-profile.js"></script>
+</body>
+</html>

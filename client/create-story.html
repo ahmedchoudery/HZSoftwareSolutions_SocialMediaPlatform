@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add story — Minigram</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="index.html" class="logo">Minigram</a>
+      <a href="profile.html">← Profile</a>
+      <a href="#" title="Log out" onclick="logout(); return false;">Log out</a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="create-form">
+      <h3>Add story</h3>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">Stories disappear after 24 hours.</p>
+      <form id="storyForm">
+        <input type="file" name="media" accept="image/*,video/*" required />
+        <button type="submit">Share story</button>
+      </form>
+      <p class="error-msg hidden" id="errorMsg"></p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      const user = requireAuth();
+      if (!user) return;
+
+      const form = document.getElementById("storyForm");
+      const errorMsg = document.getElementById("errorMsg");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorMsg.classList.add("hidden");
+        const file = form.media.files[0];
+        if (!file) return;
+        const fd = new FormData();
+        fd.append("media", file);
+        fd.append("mediaType", file.type.startsWith("video") ? "video" : "image");
+        try {
+          await api("/stories", { method: "POST", body: fd, headers: {} });
+          window.location.href = "index.html";
+        } catch (err) {
+          errorMsg.textContent = err.message || "Failed to share story";
+          errorMsg.classList.remove("hidden");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

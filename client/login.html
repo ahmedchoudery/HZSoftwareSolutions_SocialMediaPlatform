@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Minigram</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-box">
+    <h1 class="logo">Minigram</h1>
+    <form id="loginForm">
+      <input type="email" name="email" placeholder="Email" required autocomplete="email" />
+      <input type="password" name="password" placeholder="Password" required autocomplete="current-password" />
+      <button type="submit" id="submitBtn">Log in</button>
+    </form>
+    <p class="error-msg hidden" id="errorMsg"></p>
+    <p class="footer">
+      Don't have an account? <a href="register.html">Sign up</a>
+    </p>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const err = document.getElementById("errorMsg");
+      err.classList.add("hidden");
+      err.textContent = "";
+      btn.disabled = true;
+      try {
+        const form = e.target;
+        const data = await api("/auth/login", {
+          method: "POST",
+          body: {
+            email: form.email.value.trim(),
+            password: form.password.value,
+          },
+        });
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify({
+          _id: data._id,
+          username: data.username,
+          fullName: data.fullName,
+          profilePic: data.profilePic,
+        }));
+        window.location.href = "index.html";
+      } catch (res) {
+        err.textContent = res.message || "Login failed";
+        err.classList.remove("hidden");
+      }
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>

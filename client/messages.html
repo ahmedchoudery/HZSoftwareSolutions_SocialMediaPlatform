@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages — Minigram</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="index.html" class="logo">Minigram</a>
+      <nav>
+        <a href="index.html" title="Home">🏠</a>
+        <a href="search.html" title="Search">🔍</a>
+        <a href="post.html" title="Create post">➕</a>
+        <a href="messages.html" title="Messages">✉️</a>
+        <a href="profile.html" title="Profile">
+          <img class="nav-avatar" id="navAvatar" src="assets/default-avatar.png" alt="Profile" />
+        </a>
+        <a href="#" title="Log out" onclick="logout(); return false;">Log out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="messages-layout">
+      <div class="messages-list" id="conversationsList">
+        <div class="loading">Loading…</div>
+      </div>
+      <div class="messages-panel" id="messagesPanel">
+        <div class="messages-empty" id="messagesEmpty">Select a conversation or start a new message from a profile.</div>
+        <div class="hidden" id="chatArea">
+          <div class="panel-header" id="chatHeader"></div>
+          <div class="messages-chat" id="messagesChat"></div>
+          <form class="chat-form" id="chatForm">
+            <input type="text" placeholder="Message…" id="messageInput" />
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/messages.js"></script>
+</body>
+</html>

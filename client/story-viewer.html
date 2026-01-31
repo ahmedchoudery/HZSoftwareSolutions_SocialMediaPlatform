@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Story — Minigram</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { margin: 0; background: #000; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .story-view { max-width: 100%; max-height: 100vh; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <div id="storyContent"></div>
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      const user = requireAuth();
+      if (!user) return;
+      const data = sessionStorage.getItem("viewStories");
+      const stories = data ? JSON.parse(data) : [];
+      const idx = parseInt(location.hash.slice(1), 10) || 0;
+      const story = stories[idx];
+      const container = document.getElementById("storyContent");
+      if (!story) {
+        container.innerHTML = "<p style=\"color:#fff;padding:20px;\">No story.</p>";
+        return;
+      }
+      const isVideo = story.mediaType === "video";
+      const url = story.mediaUrl.startsWith("http") ? story.mediaUrl : "http://localhost:5000" + story.mediaUrl;
+      if (isVideo) {
+        container.innerHTML = "<video class=\"story-view\" src=\"" + url + "\" controls autoplay></video>";
+      } else {
+        container.innerHTML = "<img class=\"story-view\" src=\"" + url + "\" alt=\"Story\" />";
+      }
+    })();
+  </script>
+</body>
+</html>
