@@ -1,26 +1,26 @@
-# HZSoftwareSolutions_SocialMediaPlatform
+HZSoftwareSolutions_SocialMediaPlatform
 
 An Instagram-like social media platform (Minigram) built for the HZSoftwareSolutions Full Stack Development internship.
 
-## Tech Stack
+Tech Stack
 
 - **Frontend:** HTML, CSS, JavaScript (vanilla)
 - **Backend:** Node.js, Express.js
 - **Database:** MongoDB (Mongoose)
 
-## Features
+Features
 
-- **User profiles** — Profile picture, bio, full name, private account option
-- **Posts** — Create posts with image and caption; like and comment
-- **Feed** — Personalized feed with posts from people you follow
-- **Stories** — 24-hour stories in the feed; add stories from profile
-- **Highlights** — Save stories into named highlights on profile
-- **Follow system** — Follow/unfollow; follow requests for private accounts; accept/reject requests
-- **DMs** — Direct messages: conversations list, send and receive messages
-- **Search** — Search users by username or full name
-- **Follow requests** — View and accept/reject pending requests (when account is private)
+- User profiles — Profile picture, bio, full name, private account option
+- Posts — Create posts with image and caption; like and comment
+- Feed — Personalized feed with posts from people you follow
+- Stories — 24-hour stories in the feed; add stories from profile
+- Highlights — Save stories into named highlights on profile
+- Follow system — Follow/unfollow; follow requests for private accounts; accept/reject requests
+- DMs — Direct messages: conversations list, send and receive messages
+- Search — Search users by username or full name
+- Follow requests — View and accept/reject pending requests (when account is private)
 
-## Project Structure
+Project Structure
 
 ```
 ├── client/                 # Frontend (static HTML/CSS/JS)
@@ -54,12 +54,12 @@ An Instagram-like social media platform (Minigram) built for the HZSoftwareSolut
 └── README.md
 ```
 
-## Setup
+Setup
 
-1. **MongoDB**  
+1. MongoDB  
    Have MongoDB running locally (or set `MONGO_URI` in `server/.env`).
 
-2. **Backend**
+2. Backend
    ```bash
    cd server
    npm install
@@ -71,13 +71,13 @@ An Instagram-like social media platform (Minigram) built for the HZSoftwareSolut
    ```
    Server runs at `http://localhost:5000`.
 
-3. **Frontend**  
+3. Frontend  
    Open `client/index.html` in a browser (or use a static server, e.g. `npx serve client`).  
    For login/register and API calls to work, either:
    - Serve the client from the same origin as the API, or
    - Use a static server and ensure CORS is enabled (already set in `server.js`).
 
-## API Overview
+API Overview
 
 - `POST /api/auth/register` — Register (username, email, password, fullName)
 - `POST /api/auth/login` — Login (email, password)
@@ -106,6 +106,6 @@ An Instagram-like social media platform (Minigram) built for the HZSoftwareSolut
 
 All auth routes require header: `Authorization: Bearer <token>`.
 
-## License
+License
 
 Part of HZSoftwareSolutions internship project.
